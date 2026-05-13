@@ -1,0 +1,14 @@
+[project]
+name = "sample-agentic-project"
+version = "0.1.0"
+description = "A minimal Python project for Agentic Coding experimentation."
+authors = ["AI Malka Bruk <noreply@example.com>"]
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.dependencies]
+# no runtime dependencies for this sample
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
