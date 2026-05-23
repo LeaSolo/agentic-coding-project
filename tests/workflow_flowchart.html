@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid RAG Workflow Flowchart</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap');
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: #0f172a;
+        }
+        .glow-node {
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glow-node:hover {
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+        .active-step {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.6) !important;
+            animation: pulse-glow 2s infinite;
+        }
+        .active-structured {
+            border-color: #ec4899 !important;
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.6) !important;
+        }
+        .active-semantic {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.6) !important;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen py-8 px-4 flex flex-col items-center">
+
+    <!-- Header -->
+    <header class="text-center max-w-2xl mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-sm font-semibold mb-4">
+            <i class="fa-solid fa-circle-nodes animate-pulse"></i> ארכיטקטורת אירועים (Event-Driven)
+        </div>
+        <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 mb-3">
+            תרשים זרימת אירועים - Hybrid RAG
+        </h1>
+        <p class="text-slate-400 leading-relaxed text-base">
+            דיאגרמה אינטראקטיבית המציגה את ניתוב השאילתות, הרצת החיפושים ומנגנוני התיקון האוטומטיים ב-Workflow. לחצי על כל שלב בתרשים או השתמשי בכלי ה-AI החדשים!
+        </p>
+    </header>
+
+    <!-- Main Container Layout -->
+    <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        
+        <!-- Left & Middle: Interactive SVG & Cards Flowchart -->
+        <section class="lg:col-span-2 flex flex-col gap-6">
+            
+            <!-- Step 1: Input -->
+            <div id="step-validate" class="glow-node bg-slate-800/80 border border-slate-700 rounded-2xl p-6 cursor-pointer" onclick="showDetails('validate')">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 border border-indigo-500/20">
+                            <i class="fa-solid fa-keyboard text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-indigo-400 font-semibold uppercase tracking-wider">שלב 1</span>
+                            <h3 class="text-lg font-bold">קבלת קלט ואימות תקינות</h3>
+                        </div>
+                    </div>
+                    <span class="text-xs text-slate-400 bg-slate-700/50 px-3 py-1 rounded-full">step_validate_input</span>
+                </div>
+            </div>
+
+            <!-- Arrow Down -->
+            <div class="flex justify-center my-1">
+                <div class="h-8 w-0.5 bg-gradient-to-b from-indigo-500 to-purple-500"></div>
+            </div>
+
+            <!-- Step 2: Router -->
+            <div id="step-route" class="glow-node bg-slate-800/80 border border-purple-500/30 rounded-2xl p-6 cursor-pointer" onclick="showDetails('route')">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 border border-purple-500/20">
+                            <i class="fa-solid fa-route text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-purple-400 font-semibold uppercase tracking-wider">שלב 2</span>
+                            <h3 class="text-lg font-bold">מנתב השאילתות הדינמי (Query Router)</h3>
+                        </div>
+                    </div>
+                    <span class="text-xs text-slate-400 bg-slate-700/50 px-3 py-1 rounded-full">step_route_query</span>
+                </div>
+            </div>
+
+            <!-- Split Path Visualization -->
+            <div class="relative flex justify-between px-16 lg:px-24 my-2">
+                <div class="absolute inset-0 flex justify-center items-center">
+                    <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-400">החלטת ניתוב</span>
+                </div>
+                <!-- Left branch line -->
+                <div class="w-1/2 border-t-2 border-r-2 border-dashed border-indigo-500/40 rounded-tr-lg h-8"></div>
+                <!-- Right branch line -->
+                <div class="w-1/2 border-t-2 border-l-2 border-dashed border-pink-500/40 rounded-tl-lg h-8"></div>
+            </div>
+
+            <!-- Two Columns for Split Paths -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Structured Path (Right) -->
+                <div class="flex flex-col gap-4">
+                    <div class="text-center font-semibold text-pink-400 text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-table-list"></i> שאלה מובנית / רשימתית
+                    </div>
+                    <div id="step-structured" class="glow-node bg-slate-800/80 border border-pink-500/20 rounded-2xl p-5 cursor-pointer" onclick="showDetails('structured')">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400 border border-pink-500/20">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">מחולל השאילתות של ה-LLM</h4>
+                                <span class="text-[10px] text-slate-500">step_llm_query_generator</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            ה-LLM בוחר את מזהי ה-IDs המתאימים מתוך קובץ ה-JSON, והקוד שולף אותם בצורה מושלמת ומדויקת.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Semantic Path (Left) -->
+                <div class="flex flex-col gap-4">
+                    <div class="text-center font-semibold text-indigo-400 text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass"></i> שאלה פתוחה / סמנטית
+                    </div>
+                    <div id="step-semantic" class="glow-node bg-slate-800/80 border border-indigo-500/20 rounded-2xl p-5 cursor-pointer" onclick="showDetails('semantic')">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 border border-indigo-500/20">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">שליפה סמנטית (RAG Retrieval)</h4>
+                                <span class="text-[10px] text-slate-500">step_retrieve_data</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            המערכת סורקת את ה-Vector Store. אם רמת הביטחון נמוכה מ-0.4, היא מריצה חיפוש מורחב ומנוסח מחדש.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Merge Paths Arrow -->
+            <div class="flex justify-center my-1">
+                <div class="h-8 w-0.5 bg-gradient-to-b from-purple-500 to-emerald-500"></div>
+            </div>
+
+            <!-- Final Step: Response -->
+            <div id="step-response" class="glow-node bg-slate-800/80 border border-emerald-500/30 rounded-2xl p-6 cursor-pointer" onclick="showDetails('response')">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 border border-emerald-500/20">
+                            <i class="fa-regular fa-comment-dots text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">שלב סופי</span>
+                            <h3 class="text-lg font-bold">ניסוח תשובה סופית והצגה</h3>
+                        </div>
+                    </div>
+                    <span class="text-xs text-slate-400 bg-slate-700/50 px-3 py-1 rounded-full">step_generate_response</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Right: Interactive Details Sidebar Card with Tabs -->
+        <aside class="bg-slate-800 border border-slate-700 rounded-3xl p-6 lg:sticky lg:top-8 shadow-xl min-h-[550px] flex flex-col justify-between">
+            <div>
+                <!-- Tab Headers -->
+                <div class="flex border-b border-slate-700 pb-3 mb-5 gap-2">
+                    <button onclick="switchTab('info')" id="tab-btn-info" class="tab-btn flex-1 text-center py-2 px-1 text-xs font-bold rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                        <i class="fa-solid fa-circle-info block mb-1 text-sm"></i> מידע שלב
+                    </button>
+                    <button onclick="switchTab('sim')" id="tab-btn-sim" class="tab-btn flex-1 text-center py-2 px-1 text-xs font-bold rounded-lg text-slate-400 hover:text-slate-200">
+                        <i class="fa-solid fa-wand-magic-sparkles block mb-1 text-sm"></i> ✨ סימולטור
+                    </button>
+                    <button onclick="switchTab('improve')" id="tab-btn-improve" class="tab-btn flex-1 text-center py-2 px-1 text-xs font-bold rounded-lg text-slate-400 hover:text-slate-200">
+                        <i class="fa-solid fa-arrow-up-right-dots block mb-1 text-sm"></i> ✨ יועץ ארכיטקטורה
+                    </button>
+                </div>
+
+                <!-- Tab content: Info -->
+                <div id="tab-content-info" class="tab-content">
+                    <h3 class="text-lg font-bold mb-4 text-indigo-400 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info"></i> מידע מורחב על השלב
+                    </h3>
+                    
+                    <div id="placeholder-info" class="text-center text-slate-400 py-12 flex flex-col items-center gap-4">
+                        <i class="fa-regular fa-hand-point-right text-4xl text-slate-500 animate-bounce"></i>
+                        <p class="text-sm">לחצי על אחד משלבי התרשים בצד ימין כדי לראות מה מתרחש בקוד, באילו מודלים משתמשים ואיך האירועים משוגרים!</p>
+                    </div>
+
+                    <div id="dynamic-info" class="hidden flex flex-col gap-4">
+                        <div class="flex items-center gap-2">
+                            <span id="info-step" class="text-xs font-bold px-2 py-1 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">STEP</span>
+                            <h4 id="info-title" class="font-bold text-lg text-slate-100"></h4>
+                        </div>
+                        <p id="info-desc" class="text-slate-300 text-sm leading-relaxed"></p>
+                        
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/40 flex flex-col gap-3">
+                            <div>
+                                <span class="text-[10px] text-slate-500 block">אירועים משוגרים (Events):</span>
+                                <span id="info-events" class="text-xs font-mono text-purple-400 font-semibold"></span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-slate-500 block">מודל / טכנולוגיה בשימוש:</span>
+                                <span id="info-tech" class="text-xs text-emerald-400 font-semibold"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab content: Simulator (Powered by Gemini) -->
+                <div id="tab-content-sim" class="tab-content hidden flex flex-col gap-4">
+                    <h3 class="text-lg font-bold text-purple-400 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ סימולטור RAG מבוסס AI
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        הקלידי שאלה אפשרית של משתמש. מודל ה-Gemini ינתח אותה, יחליט על נתיב הניתוב וידמה את זרימת האירועים וה-State!
+                    </p>
+                    
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs text-slate-400">הקלידי שאלה לדוגמה:</label>
+                        <textarea id="sim-query-input" rows="2" class="bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-indigo-500 text-slate-200" placeholder="למשל: תן לי רשימה של כל החוקים בפרויקט"></textarea>
+                    </div>
+
+                    <button onclick="runSimulation()" id="run-sim-btn" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-indigo-600/20">
+                        <i class="fa-solid fa-play"></i> ✨ הפעל סימולציית AI
+                    </button>
+
+                    <!-- Loader -->
+                    <div id="sim-loader" class="hidden flex flex-col items-center justify-center py-6 gap-3">
+                        <div class="w-8 h-8 rounded-full border-4 border-slate-700 border-t-indigo-500 animate-spin"></div>
+                        <span class="text-xs text-slate-400">Gemini מנתח ומדמה את ה-Workflow...</span>
+                    </div>
+
+                    <!-- Simulator Results -->
+                    <div id="sim-results" class="hidden flex flex-col gap-3 bg-slate-900/80 border border-slate-700/60 p-4 rounded-xl">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                            <span class="text-xs font-bold text-slate-300">פלט סימולציית AI:</span>
+                            <span id="sim-route-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase"></span>
+                        </div>
+                        <div class="text-xs text-slate-300">
+                            <strong class="text-indigo-400">הסבר לניתוב:</strong>
+                            <p id="sim-reason" class="mt-1 leading-relaxed text-slate-400"></p>
+                        </div>
+                        <div class="text-xs text-slate-300">
+                            <strong class="text-purple-400">אירועים שנורו (Simulated Events):</strong>
+                            <ul id="sim-events-list" class="list-disc list-inside mt-1 font-mono text-slate-400 flex flex-col gap-0.5"></ul>
+                        </div>
+                        <div class="text-xs text-slate-300">
+                            <strong class="text-emerald-400">תגובה צפויה מהמערכת:</strong>
+                            <p id="sim-mock-response" class="mt-1 italic leading-relaxed text-slate-400"></p>
+                        </div>
+                        
+                        <button onclick="playVisualAnimation()" id="play-anim-btn" class="mt-2 w-full py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold flex items-center justify-center gap-1 transition-all">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ הפעל הנפשה ויזואלית בתרשים
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab content: Improve (Powered by Gemini) -->
+                <div id="tab-content-improve" class="tab-content hidden flex flex-col gap-4">
+                    <h3 class="text-lg font-bold text-purple-400 flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-up-right-dots"></i> ✨ יועץ שדרוג ארכיטקטורה
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        רוצה להוסיף יכולות חדשות לפרויקט ה-RAG שלך? שאלי את יועץ הארכיטקטורה איך להטמיע אותן נכון בתוך זרימת האירועים והשלבים.
+                    </p>
+                    
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs text-slate-400">שאלי את ה-Architect:</label>
+                        <textarea id="improve-input" rows="3" class="bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-indigo-500 text-slate-200" placeholder="למשל: איך אני מוסיפה שלב אבטחה של זיהוי תוכן פוגעני (Guardrails) בתרשים?"></textarea>
+                    </div>
+
+                    <button onclick="runImprovement()" id="run-improve-btn" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-indigo-600/20">
+                        <i class="fa-solid fa-lightbulb"></i> ✨ קבלי הצעת שדרוג מה-LLM
+                    </button>
+
+                    <!-- Loader -->
+                    <div id="improve-loader" class="hidden flex flex-col items-center justify-center py-6 gap-3">
+                        <div class="w-8 h-8 rounded-full border-4 border-slate-700 border-t-indigo-500 animate-spin"></div>
+                        <span class="text-xs text-slate-400">Gemini מנתח ומגבש המלצה ארכיטקטונית...</span>
+                    </div>
+
+                    <!-- Improvement Results -->
+                    <div id="improve-results" class="hidden flex flex-col gap-3 bg-slate-900/80 border border-slate-700/60 p-4 rounded-xl max-h-[250px] overflow-y-auto">
+                        <div class="text-xs text-slate-300">
+                            <strong class="text-indigo-400">המלצת הארכיטקט:</strong>
+                            <div id="improve-response" class="mt-2 text-slate-300 leading-relaxed text-xs whitespace-pre-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Status Toast / Message Box (Replaces alerts) -->
+            <div id="status-toast" class="hidden mt-4 bg-red-500/10 border border-red-500/30 text-red-400 p-3 rounded-xl text-xs flex items-center gap-2">
+                <i class="fa-solid fa-circle-exclamation text-sm"></i>
+                <span id="status-toast-msg"></span>
+            </div>
+
+            <!-- Copyright footer inside sidebar -->
+            <footer class="text-center text-[11px] text-slate-500 mt-6 pt-4 border-t border-slate-700/40">
+                מערכת RAG היברידית • נבנה עבור הגשת פרויקט
+            </footer>
+        </aside>
+
+    </main>
+
+    <!-- JS Logic for Interactivity & Gemini API -->
+    <script>
+        const stepDetails = {
+            validate: {
+                step: "שלב 1",
+                title: "ולידציית קלט (Input Validation)",
+                desc: "זהו השלב הראשון ב-Workflow המונע הגשת קלטים שאינם תקינים (קלטים ריקים או קצרים מדי מ-2 תווים). בדיקה זו ממומשת ישירות בקוד פייתון פשוט כדי לחסוך קריאות יקרות ומיותרות לשרת ה-API.",
+                events: "INPUT_VALIDATED (הצלחה) | INVALID_INPUT (כישלון)",
+                tech: "Python Control Flow (Pure code)"
+            },
+            route: {
+                step: "שלב 2",
+                title: "מנתב השאילתות (Query Router)",
+                desc: "שלב זה מנתח את השאילתה של המשתמש בעזרת מילות מפתח קשיחות וסיווג כדי להחליט באיזה ערוץ חיפוש נכון להשתמש: לשאילתות רשימתיות וכללים ברורים נפנה למסד הנתונים המובנה (JSON), ולשאלות פתוחות וניסוחים חופשיים נבצע חיפוש סמנטי.",
+                events: "ROUTE_TO_STRUCTURED | ROUTE_TO_SEMANTIC",
+                tech: "Regex & Text Analysis Router"
+            },
+            structured: {
+                step: "ערוץ מובנה",
+                title: "חילוץ ושאילתת LLM (Structured Path)",
+                desc: "במקום חיפוש כללי, ה-LLM משמש כיוצר שאילתות (Query Generator). הוא מקבל את רשימת ה-IDs של הפריטים השמורים ב-JSON (שהופק באתחול), בוחר מתוכם את ה-IDs המדויקים ביותר לשאלה, שולף אותם ומעביר אותם שלמים ומדויקים לניסוח התשובה.",
+                events: "DATA_READY (הצלחה) | ROUTE_TO_SEMANTIC (במקרה של שגיאה / גיבוי)",
+                tech: "Cohere Command-R (Structured Querying) + JSON local database"
+            },
+            semantic: {
+                step: "ערוץ סמנטי",
+                title: "אחזור מידע וקטורי (Semantic Path)",
+                desc: "מתבצעת פנייה למדד הוקטורי (Vector Store Index) לאחזור מקטעי המידע הכי רלוונטיים. המערכת בודקת את ה-Confidence Score של המקטעים שנמצאו. אם הציון נמוך מ-0.4, המערכת משגרת אירוע RETRY_SEARCH, המנקה ומנסח מחדש את השאילתה כדי להשיג הקשר רחב יותר.",
+                events: "DATA_READY | RETRY_SEARCH (במקרה של תוצאות חלשות)",
+                tech: "Cohere Multilingual Embedding + LlamaIndex Retriever"
+            },
+            response: {
+                step: "שלב סופי",
+                title: "ניסוח התשובה הסופית",
+                desc: "זהו השלב המשלים והסופי של ה-Workflow. הוא מקבל את המידע המובנה שנשלף (מה-JSON) או את המקטעים הסמנטיים הרלוונטיים ומעביר אותם למודל Command-R לצורך סינתזה וניסוח תשובה רהוטה ומקצועית בעברית עם הפניה מדויקת למקורות.",
+                events: "WORKFLOW_COMPLETE",
+                tech: "Cohere Response Synthesizer"
+            }
+        };
+
+        // UI Tab Switcher
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-indigo-500/10', 'text-indigo-400', 'border', 'border-indigo-500/20');
+                el.classList.add('text-slate-400');
+            });
+
+            document.getElementById(`tab-content-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            activeBtn.classList.add('bg-indigo-500/10', 'text-indigo-400', 'border', 'border-indigo-500/20');
+            activeBtn.classList.remove('text-slate-400');
+        }
+
+        function showDetails(stepKey) {
+            switchTab('info');
+            document.getElementById('placeholder-info').classList.add('hidden');
+            
+            const detail = stepDetails[stepKey];
+            document.getElementById('info-step').textContent = detail.step;
+            document.getElementById('info-title').textContent = detail.title;
+            document.getElementById('info-desc').textContent = detail.desc;
+            document.getElementById('info-events').textContent = detail.events;
+            document.getElementById('info-tech').textContent = detail.tech;
+            
+            document.getElementById('dynamic-info').classList.remove('hidden');
+        }
+
+        // --- GEMINI API INTEGRATION & CODE ---
+        const apiKey = ""; // Provided by execution environment at runtime
+
+        async function callGeminiAPI(prompt, systemPrompt = "", isJson = false) {
+            let delay = 1000;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }]
+            };
+            if (systemPrompt) {
+                payload.systemInstruction = { parts: [{ text: systemPrompt }] };
+            }
+            if (isJson) {
+                payload.generationConfig = {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            route: { type: "STRING" }, // "structured" or "semantic"
+                            reason: { type: "STRING" },
+                            simulated_events: {
+                                type: "ARRAY",
+                                items: { type: "STRING" }
+                            },
+                            simulated_state_changes: {
+                                type: "ARRAY",
+                                items: { type: "STRING" }
+                            },
+                            mock_response: { type: "STRING" }
+                        },
+                        required: ["route", "reason", "simulated_events", "simulated_state_changes", "mock_response"]
+                    }
+                };
+            }
+
+            // Retry up to 5 times with exponential backoff (1s, 2s, 4s, 8s, 16s)
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP Error Status: ${response.status}`);
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text;
+                } catch (error) {
+                    if (i === 4) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // Custom alert displayer
+        function showToast(message) {
+            const toast = document.getElementById('status-toast');
+            document.getElementById('status-toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Global simulation storage
+        let latestSimulation = null;
+
+        // Run Simulation
+        async function runSimulation() {
+            const query = document.getElementById('sim-query-input').value.trim();
+            if (!query) {
+                showToast("אנא הקלידי שאילתה לסימולציה.");
+                return;
+            }
+
+            document.getElementById('run-sim-btn').classList.add('hidden');
+            document.getElementById('sim-loader').classList.remove('hidden');
+            document.getElementById('sim-results').classList.add('hidden');
+
+            const systemInstruction = "אתה מדמה זרימת אירועים של מנוע Hybrid RAG. עליך לנתח את השאילתה שהמשתמש שלח, להחליט על סמך מילים ומשמעות האם היא צריכה לפנות ל-Structured Local JSON (שאלות על חוקים, אזהרות, החלטות ספציפיות, רשימות) או Semantic Vector Search (שאלות תאורטיות, כלליות, הבנת קוד חופשית). עליך להחזיר פלט JSON תואם בלבד.";
+            const prompt = `מדמה אירוע RAG עבור השאילתה: "${query}". נתח אותה והחזר את פרטי ה-JSON הנדרשים (route, reason, simulated_events, simulated_state_changes, mock_response).`;
+
+            try {
+                const responseText = await callGeminiAPI(prompt, systemInstruction, true);
+                const simData = JSON.parse(responseText);
+                latestSimulation = simData;
+
+                // Populating Results
+                const badge = document.getElementById('sim-route-badge');
+                if (simData.route.toLowerCase() === 'structured') {
+                    badge.textContent = 'מובנה (Structured)';
+                    badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-400 border border-pink-500/20';
+                } else {
+                    badge.textContent = 'סמנטי (Semantic)';
+                    badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20';
+                }
+
+                document.getElementById('sim-reason').textContent = simData.reason;
+                document.getElementById('sim-mock-response').textContent = simData.mock_response;
+
+                const eventsList = document.getElementById('sim-events-list');
+                eventsList.innerHTML = '';
+                simData.simulated_events.forEach(ev => {
+                    const li = document.createElement('li');
+                    li.textContent = ev;
+                    eventsList.appendChild(li);
+                });
+
+                document.getElementById('sim-results').classList.remove('hidden');
+            } catch (err) {
+                showToast("שגיאה בתקשורת עם Gemini: " + err.message);
+            } finally {
+                document.getElementById('sim-loader').classList.add('hidden');
+                document.getElementById('run-sim-btn').classList.remove('hidden');
+            }
+        }
+
+        // Interactive Flow Animation based on Gemini's RAG simulation trace
+        function playVisualAnimation() {
+            if (!latestSimulation) return;
+
+            const steps = [
+                { id: 'step-validate', delay: 0 },
+                { id: 'step-route', delay: 1500 }
+            ];
+
+            if (latestSimulation.route.toLowerCase() === 'structured') {
+                steps.push({ id: 'step-structured', delay: 3000, cls: 'active-structured' });
+            } else {
+                steps.push({ id: 'step-semantic', delay: 3000, cls: 'active-semantic' });
+            }
+
+            steps.push({ id: 'step-response', delay: 4500 });
+
+            // Resetting all states
+            document.querySelectorAll('.glow-node').forEach(el => {
+                el.classList.remove('active-step', 'active-structured', 'active-semantic');
+            });
+
+            // Triggering animated trace sequence
+            steps.forEach(step => {
+                setTimeout(() => {
+                    const el = document.getElementById(step.id);
+                    if (el) {
+                        el.classList.add(step.cls || 'active-step');
+                    }
+                }, step.delay);
+            });
+        }
+
+        // Run Architecture Improvement Analyzer
+        async function runImprovement() {
+            const query = document.getElementById('improve-input').value.trim();
+            if (!query) {
+                showToast("אנא הקלידי רעיון או דרישה לשדרוג.");
+                return;
+            }
+
+            document.getElementById('run-improve-btn').classList.add('hidden');
+            document.getElementById('improve-loader').classList.remove('hidden');
+            document.getElementById('improve-results').classList.add('hidden');
+
+            const systemInstruction = "אתה משמש כארכיטקט תוכנה מומחה ל-RAG היברידי וזרימות עבודה של סוכנים (Agentic Workflows). המשתמש שואל איך לשדרג או להוסיף רכיב חדש לתרשים ה-Workflow הקיים. עליך לתאר בעברית ובצורה מקצועית ומנוקדת: 1. איזה שלבים חדשים (Steps) נדרש להוסיף. 2. אילו אירועים (Events) חדשים ישוגרו. 3. מה יהיה ה-State החדש שיישמר.";
+            const prompt = `איך מטמיעים את השדרוג הבא בארכיטקטורה הנוכחית של ה-Workflow: "${query}"?`;
+
+            try {
+                const responseText = await callGeminiAPI(prompt, systemInstruction, false);
+                document.getElementById('improve-response').textContent = responseText;
+                document.getElementById('improve-results').classList.remove('hidden');
+            } catch (err) {
+                showToast("שגיאה בתקשורת עם Gemini: " + err.message);
+            } finally {
+                document.getElementById('improve-loader').classList.add('hidden');
+                document.getElementById('run-improve-btn').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
